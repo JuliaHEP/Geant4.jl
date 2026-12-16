@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Basic/B4a Example · Geant4.jl</title><meta name="title" content="Basic/B4a Example · Geant4.jl"/><meta property="og:title" content="Basic/B4a Example · Geant4.jl"/><meta property="twitter:title" content="Basic/B4a Example · Geant4.jl"/><meta name="description" content="Documentation for Geant4.jl."/><meta property="og:description" content="Documentation for Geant4.jl."/><meta property="twitter:description" content="Documentation for Geant4.jl."/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../"><img src="../../assets/logo.png" alt="Geant4.jl logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../">Geant4.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Introduction</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../">Running the examples</a></li><li><input class="collapse-toggle" id="menuitem-3-2" type="checkbox" checked/><label class="tocitem" for="menuitem-3-2"><span class="docs-label">Basic</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../B1/">Basic/B1 Example</a></li><li><a class="tocitem" href="../B2a/">Basic/B2a Example</a></li><li><a class="tocitem" href="../B2aVis/">Basic/B2a Event Display Example</a></li><li><a class="tocitem" href="../B3a/">Basic/B3a Example</a></li><li class="is-active"><a class="tocitem" href>Basic/B4a Example</a><ul class="internal"><li><a class="tocitem" href="#Loading-the-necessary-Julia-modules"><span>Loading the necessary Julia modules</span></a></li><li><a class="tocitem" href="#Define-Detector-Parameters-struct"><span>Define Detector Parameters struct</span></a></li><li><a class="tocitem" href="#Defining-the-geometry-constructor"><span>Defining the geometry constructor</span></a></li><li><a class="tocitem" href="#Primary-Particle-Generator"><span>Primary Particle Generator</span></a></li><li><a class="tocitem" href="#Defining-the-simulation-data"><span>Defining the simulation data</span></a></li><li><a class="tocitem" href="#User-Actions"><span>User Actions</span></a></li><li><a class="tocitem" href="#Begin-Run-Action"><span>Begin Run Action</span></a></li><li><a class="tocitem" href="#Making-the-Application"><span>Making the Application</span></a></li><li><a class="tocitem" href="#Run-the-Example"><span>Run the Example</span></a></li><li><a class="tocitem" href="#Plotting-the-histograms"><span>Plotting the histograms</span></a></li></ul></li></ul></li><li><input class="collapse-toggle" id="menuitem-3-3" type="checkbox"/><label class="tocitem" for="menuitem-3-3"><span class="docs-label">Extended</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../GPS/">Extended/GPS Example</a></li><li><a class="tocitem" href="../RE03/">Extended/RE03 Example</a></li><li><a class="tocitem" href="../TestEm3/">Extended/TestEm3 Example</a></li><li><a class="tocitem" href="../Solids/">Geant4 Solids</a></li><li><a class="tocitem" href="../GDMLRendering/">GDML rendering example (CMS)</a></li><li><a class="tocitem" href="../GDMLRendering2/">GDML rendering example (ODD)</a></li><li><a class="tocitem" href="../field02/">Extended/field02 Example</a></li><li><a class="tocitem" href="../OpNovice2/">OpNovice2 Example</a></li></ul></li><li><input class="collapse-toggle" id="menuitem-3-4" type="checkbox"/><label class="tocitem" for="menuitem-3-4"><span class="docs-label">Advanced</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../TPCSim/">Simulation of the Aleph TPC</a></li><li><a class="tocitem" href="../HBC30/">CERN Liquid Hydrogen Bubble Chamber</a></li><li><a class="tocitem" href="../WaterPhantom/">Water Phantom with Scoring</a></li><li><a class="tocitem" href="../UserLib/">Calling Custom C++ library</a></li><li><a class="tocitem" href="../JuliaAction/">Calling G4 actions in Julia</a></li><li><a class="tocitem" href="../Scintillation/">Scintillation Example</a></li><li><a class="tocitem" href="../RICH/">RICH Detector</a></li><li><a class="tocitem" href="../XrayTES/">X-ray TES Detector</a></li><li><a class="tocitem" href="../MedicalLinac/">Medical Linac</a></li></ul></li></ul></li><li><a class="tocitem" href="../../api/">Public API</a></li><li><a class="tocitem" href="../../development/">Development</a></li><li><a class="tocitem" href="../../releases/">Release Notes</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li><a class="is-disabled">Basic</a></li><li class="is-active"><a href>Basic/B4a Example</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Basic/B4a Example</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/JuliaHEP/Geant4.jl/blob/master/docs/src/examples/B4a.lit#L" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Basic/B4a-Example"><a class="docs-heading-anchor" href="#Basic/B4a-Example">Basic/B4a Example</a><a id="Basic/B4a-Example-1"></a><a class="docs-heading-anchor-permalink" href="#Basic/B4a-Example" title="Permalink"></a></h1><p>This example simulates a simple Sampling Calorimeter setup. To demonstrate several possible ways of data scoring, the example is provided in four variants: %B4a, %B4b, %B4c, %B4d. See <a href="https://github.com/Geant4/geant4/blob/master/examples/basic/B5/README.md">README</a> file for the example.</p><div class="admonition is-info" id="Note-that-20ed243c06bbdc08"><header class="admonition-header">Note that<a class="admonition-anchor" href="#Note-that-20ed243c06bbdc08" title="Permalink"></a></header><div class="admonition-body"><p>You can also download this example as a <a href="../B4a.ipynb">Jupyter notebook</a> and a plain <a href="../B4a.jl">Julia source file</a>.</p></div></div><h4 id="Table-of-contents"><a class="docs-heading-anchor" href="#Table-of-contents">Table of contents</a><a id="Table-of-contents-1"></a><a class="docs-heading-anchor-permalink" href="#Table-of-contents" title="Permalink"></a></h4><ul><li><a href="#Loading-the-necessary-Julia-modules">Loading the necessary Julia modules</a></li><li><a href="#Define-Detector-Parameters-struct">Define Detector Parameters struct</a></li><li><a href="#Defining-the-geometry-constructor">Defining the geometry constructor</a></li><li><a href="#Primary-Particle-Generator">Primary Particle Generator</a></li><li><a href="#Defining-the-simulation-data">Defining the simulation data</a></li><li><a href="#User-Actions">User Actions</a></li><li><a href="#Begin-Run-Action">Begin Run Action</a></li><li class="no-marker"><ul><li><a href="#End-Run-Action">End Run Action</a></li><li><a href="#Begin-Event-Action">Begin Event Action</a></li><li><a href="#Stepping-Action">Stepping Action</a></li></ul></li><li><a href="#Making-the-Application">Making the Application</a></li><li><a href="#Run-the-Example">Run the Example</a></li><li><a href="#Plotting-the-histograms">Plotting the histograms</a></li></ul><h2 id="Loading-the-necessary-Julia-modules"><a class="docs-heading-anchor" href="#Loading-the-necessary-Julia-modules">Loading the necessary Julia modules</a><a id="Loading-the-necessary-Julia-modules-1"></a><a class="docs-heading-anchor-permalink" href="#Loading-the-necessary-Julia-modules" title="Permalink"></a></h2><p>Load the <code>Geant4</code> and <code>Geant4.SystemOfUnits</code> modules.</p><pre><code class="language-julia hljs">using Geant4
+using Geant4.SystemOfUnits:  cm, cm3, mm, pGy, eplus, keV, g, eV, MeV, mole
+using FHist, Plots
+
+# to force loading G4Vis extension we need to load the following module
+using CairoMakie</code></pre><h2 id="Define-Detector-Parameters-struct"><a class="docs-heading-anchor" href="#Define-Detector-Parameters-struct">Define Detector Parameters struct</a><a id="Define-Detector-Parameters-struct-1"></a><a class="docs-heading-anchor-permalink" href="#Define-Detector-Parameters-struct" title="Permalink"></a></h2><p>The <code>B4Detector</code> structure is defined with the default detector parameters.</p><pre><code class="language-julia hljs">mutable struct B4aDetector &lt;: G4JLDetector
+    # main input parameters
+    const nofLayers::Int
+    const checkOverlaps::Bool
+    const absoThickness::Float64
+    const gapThickness::Float64
+    const calorSizeXY::Float64
+
+    # constructor with defaults values for parameters
+    function B4aDetector(;      nofLayers::Int=10,
+                                checkOverlaps::Bool=true,
+                                absoThickness::Float64=10mm,
+                                gapThickness::Float64=5mm,
+                                calorSizeXY::Float64=10cm)
+            self = new(nofLayers, checkOverlaps, absoThickness, gapThickness, calorSizeXY)
+        return self
+    end
+end
+_layerThickness(d::B4aDetector) = d.absoThickness + d.gapThickness
+_calorThickness(d::B4aDetector) = d.nofLayers * _layerThickness(d)
+_worldSizeZ(d::B4aDetector) = 1.2 * _calorThickness(d)
+_worldSizeXY(d::B4aDetector) = 1.2 * d.calorSizeXY</code></pre><pre><code class="nohighlight hljs">_worldSizeXY (generic function with 1 method)</code></pre><h2 id="Defining-the-geometry-constructor"><a class="docs-heading-anchor" href="#Defining-the-geometry-constructor">Defining the geometry constructor</a><a id="Defining-the-geometry-constructor-1"></a><a class="docs-heading-anchor-permalink" href="#Defining-the-geometry-constructor" title="Permalink"></a></h2><pre><code class="language-julia hljs">function B4aConstruct(det::B4aDetector)::CxxPtr{G4VPhysicalVolume}
+    (; nofLayers, checkOverlaps, absoThickness, gapThickness, calorSizeXY) = det
+    nist = G4NistManager!Instance()
+
+
+    layerThickness = _layerThickness(det)
+    calorThickness = _calorThickness(det)
+    worldSizeXY = _worldSizeXY(det)
+    worldSizeZ = _worldSizeZ(det)
+
+    G4Material(&quot;liquidArgon&quot;, z = 18., a = 30.95g/mole, density = 1.390g/cm3)
+
+    defaultMaterial = FindOrBuildMaterial(nist, &quot;G4_Galactic&quot;)
+    absorberMaterial = FindOrBuildMaterial(nist, &quot;G4_Pb&quot;)
+    gapMaterial = FindOrBuildMaterial(nist, &quot;liquidArgon&quot;)
+
+
+
+    worldS = G4Box(&quot;World&quot;, 0.5 * worldSizeXY, 0.5 * worldSizeXY, 0.5 * worldSizeZ)
+
+    worldLV = G4LogicalVolume(worldS, defaultMaterial, &quot;WorldLV&quot;)
+
+    worldPV = G4PVPlacement(nothing,          # no rotation
+                            G4ThreeVector(),  # at (0,0,0)
+                            worldLV,          # its logical volume
+                            &quot;World&quot;,          # its name
+                            nothing,          # its mother volume
+                            false,            # no boolean operation
+                            0,                # copy number
+                            checkOverlaps)    # overlaps checking
+
+##---------------------------------------
+    calorimeterS = G4Box(&quot;Calorimeter&quot;, 0.5 * calorSizeXY, 0.5 * calorSizeXY, 0.5 * calorThickness)
+
+
+    calorLV = G4LogicalVolume(calorimeterS, defaultMaterial, &quot;CalorLV&quot;)
+
+    println(calorLV)
+
+    G4PVPlacement(nothing,
+                    G4ThreeVector(),
+                    calorLV,
+                    &quot;CalorPV&quot;,
+                    worldLV,
+                    false,
+                    0,
+                    checkOverlaps)
+##----------------------------------------------
+
+     layerS = G4Box(&quot;Layer&quot;,
+                    0.5*calorSizeXY, 0.5*calorSizeXY, 0.5*layerThickness)
+
+     layerLV = G4LogicalVolume(layerS,
+                           defaultMaterial,
+                           &quot;Layer&quot;)
+
+    G4PVReplica(&quot;Layer&quot;,
+                  layerLV,
+                  calorLV,
+                  kZAxis,
+                  nofLayers,
+                  layerThickness)
+
+##---------------------------------------------------
+   absorberS = G4Box(&quot;Abso&quot;,
+                      0.5*calorSizeXY, 0.5*calorSizeXY, 0.5*absoThickness)
+
+    absorberLV = G4LogicalVolume(absorberS, absorberMaterial, &quot;AbsoLV&quot;)
+
+    G4PVPlacement(nothing,
+                  G4ThreeVector(0., 0., -0.5*gapThickness),
+                    absorberLV,
+                    &quot;AbsPV&quot;,
+                    layerLV,
+                    false,
+                    0,
+                    checkOverlaps)
+##--------------------------------------
+
+  gapS = G4Box(&quot;Gap&quot;, 0.5*calorSizeXY, 0.5*calorSizeXY, 0.5*gapThickness)
+
+  gapLV = G4LogicalVolume(gapS, gapMaterial, &quot;Gap&quot;)
+
+  G4PVPlacement(nothing,
+                G4ThreeVector(0., 0., 0.5*absoThickness),
+                gapLV,
+                &quot;GapPV&quot;,
+                layerLV,
+                false,
+                0,
+                checkOverlaps)
+
+
+##------------------------------------------
+##Visualization attributes
+    SetVisAttributes(worldLV, G4VisAttributes!GetInvisible())
+    SetVisAttributes(calorLV, G4VisAttributes!GetInvisible())
+
+return worldPV              # return a pointer to the G4PhysicalVolume
+end</code></pre><pre><code class="nohighlight hljs">B4aConstruct (generic function with 1 method)</code></pre><p>Instantiate the detector</p><pre><code class="language-julia hljs">detector = B4aDetector()</code></pre><pre><code class="nohighlight hljs">Main.var&quot;##142&quot;.B4aDetector(10, true, 10.0, 5.0, 100.0)</code></pre><h2 id="Primary-Particle-Generator"><a class="docs-heading-anchor" href="#Primary-Particle-Generator">Primary Particle Generator</a><a id="Primary-Particle-Generator-1"></a><a class="docs-heading-anchor-permalink" href="#Primary-Particle-Generator" title="Permalink"></a></h2><pre><code class="language-julia hljs">worldZHalfLength = _worldSizeZ(detector)/2
+particlegun = G4JLGunGenerator(particle = &quot;e-&quot;,
+                               energy = 300MeV,
+                               direction = G4ThreeVector(0., 0., 1.),
+                               position = G4ThreeVector(0,0,-worldZHalfLength))</code></pre><pre><code class="nohighlight hljs">Geant4.G4JLGunGenerator(&quot;ParticleGun&quot;, Geant4.G4JLParticleGunData(nothing, &quot;e-&quot;, G4ThreeVector(0.0,0.0,1.0), G4ThreeVector(0.0,0.0,-90.0), 300.0), Geant4.var&quot;#init#19&quot;(), Geant4.var&quot;#gen#20&quot;(), Geant4.G4JLGeneratorAction[])</code></pre><h2 id="Defining-the-simulation-data"><a class="docs-heading-anchor" href="#Defining-the-simulation-data">Defining the simulation data</a><a id="Defining-the-simulation-data-1"></a><a class="docs-heading-anchor-permalink" href="#Defining-the-simulation-data" title="Permalink"></a></h2><pre><code class="language-julia hljs">const Hist1D64 = Hist1D{Float64}
+mutable struct B4aSimData &lt;: G4JLSimulationData
+    fEnergyDeposit_Abs::Float64
+    fEnergyDeposit_Gap::Float64
+
+    fStepLength_Abs::Float64
+    fStepLength_Gap::Float64
+
+    fEdepHist_Abs::Hist1D64
+    fStepLenHist_Abs::Hist1D64
+
+    fEdepHist_Gap::Hist1D64
+    fStepLenHist_Gap::Hist1D64
+
+    B4aSimData() = new()
+end</code></pre><h2 id="User-Actions"><a class="docs-heading-anchor" href="#User-Actions">User Actions</a><a id="User-Actions-1"></a><a class="docs-heading-anchor-permalink" href="#User-Actions" title="Permalink"></a></h2><h2 id="Begin-Run-Action"><a class="docs-heading-anchor" href="#Begin-Run-Action">Begin Run Action</a><a id="Begin-Run-Action-1"></a><a class="docs-heading-anchor-permalink" href="#Begin-Run-Action" title="Permalink"></a></h2><pre><code class="language-julia hljs">function beginrun(run::G4Run, app::G4JLApplication)::Nothing
+    data = getSIMdata(app)
+
+    data.fEdepHist_Abs = Hist1D(;binedges=100.:1.:300.)
+    data.fStepLenHist_Abs = Hist1D(;binedges=0.:2.:500.)
+
+    data.fEdepHist_Gap = Hist1D(;binedges=0.:1.:200.)
+    data.fStepLenHist_Gap = Hist1D(;binedges=0.:2.:500.)
+    nothing
+end</code></pre><pre><code class="nohighlight hljs">beginrun (generic function with 1 method)</code></pre><h3 id="End-Run-Action"><a class="docs-heading-anchor" href="#End-Run-Action">End Run Action</a><a id="End-Run-Action-1"></a><a class="docs-heading-anchor-permalink" href="#End-Run-Action" title="Permalink"></a></h3><pre><code class="language-julia hljs">function endrun(run::G4Run, app::G4JLApplication)::Nothing
+    nothing
+end</code></pre><pre><code class="nohighlight hljs">endrun (generic function with 1 method)</code></pre><h3 id="Begin-Event-Action"><a class="docs-heading-anchor" href="#Begin-Event-Action">Begin Event Action</a><a id="Begin-Event-Action-1"></a><a class="docs-heading-anchor-permalink" href="#Begin-Event-Action" title="Permalink"></a></h3><pre><code class="language-julia hljs">function beginevent(evt::G4Event, app::G4JLApplication)
+    G4JL_println(&quot;===============started event $(evt |&gt; GetEventID)&quot;)
+    data = getSIMdata(app)
+    data.fEnergyDeposit_Abs = 0.0
+    data.fStepLength_Abs = 0.0
+
+    data.fEnergyDeposit_Gap = 0.0
+    data.fStepLength_Gap = 0.0
+    return
+end</code></pre><pre><code class="nohighlight hljs">beginevent (generic function with 1 method)</code></pre><p>###End event action</p><pre><code class="language-julia hljs">function endevent(evt::G4Event, app::G4JLApplication)
+    data = getSIMdata(app)
+#     G4JL_println(&quot;AbsEdep: $(data.fEnergyDeposit_Abs)&quot;)
+#     println(&quot;AbsStepLength: &quot;, data.fStepLength_Abs)
+
+    push!(data.fEdepHist_Abs, data.fEnergyDeposit_Abs)
+    push!(data.fStepLenHist_Abs, data.fStepLength_Abs)
+
+    push!(data.fEdepHist_Gap, data.fEnergyDeposit_Gap)
+    push!(data.fStepLenHist_Gap, data.fStepLength_Gap)
+
+    println(&quot;Total Energy deposited in Absorber: &quot;,data.fEnergyDeposit_Abs)
+    println(&quot;Total Energy deposited in Gaps: &quot;, data.fEnergyDeposit_Gap)
+    G4JL_println(&quot;================event ended $(evt |&gt; GetEventID) \n&quot;)
+    return
+end</code></pre><pre><code class="nohighlight hljs">endevent (generic function with 1 method)</code></pre><h3 id="Stepping-Action"><a class="docs-heading-anchor" href="#Stepping-Action">Stepping Action</a><a id="Stepping-Action-1"></a><a class="docs-heading-anchor-permalink" href="#Stepping-Action" title="Permalink"></a></h3><pre><code class="language-julia hljs">function stepaction(step::G4Step, app::G4JLApplication)
+    data = getSIMdata(app)
+
+    volume = step |&gt; GetPreStepPoint |&gt; GetPhysicalVolume |&gt; GetName
+    edep = step |&gt; GetTotalEnergyDeposit
+
+    stepLength = 0
+    if step |&gt; GetTrack |&gt; GetDefinition |&gt; GetPDGCharge != 0.
+        stepLength = step |&gt; GetStepLength
+    end
+
+    if volume[] == &quot;AbsPV&quot;
+        data.fEnergyDeposit_Abs += edep
+        data.fStepLength_Abs += stepLength
+    end
+
+    if volume[] == &quot;GapPV&quot;
+        data.fEnergyDeposit_Gap += edep
+        data.fStepLength_Gap += stepLength
+    end
+    return
+end</code></pre><pre><code class="nohighlight hljs">stepaction (generic function with 1 method)</code></pre><h2 id="Making-the-Application"><a class="docs-heading-anchor" href="#Making-the-Application">Making the Application</a><a id="Making-the-Application-1"></a><a class="docs-heading-anchor-permalink" href="#Making-the-Application" title="Permalink"></a></h2><pre><code class="language-julia hljs">evtdisplay   = G4JLEventDisplay(joinpath(@__DIR__, &quot;B4aVisSettings.jl&quot;))
+Geant4.getConstructor(::B4aDetector)::Function = B4aConstruct
+app = G4JLApplication(detector = detector,               # detector with parameters
+                      simdata = B4aSimData(),            # simulation data
+                      generator = particlegun,           # primary particle generator
+                      nthreads = 0,                      # # of threads (0 = no MT)
+                      physics_type = FTFP_BERT,          # what physics list to instantiate
+                      evtdisplay   = evtdisplay,         # event display
+                      stepaction_method = stepaction,
+                      beginrunaction_method = beginrun,  # begin-run action (initialize counters and histograms)
+                      endrunaction_method = endrun,
+                      begineventaction_method=beginevent,
+                      endeventaction_method = endevent
+                     )
+
+configure(app)
+initialize(app)</code></pre><pre><code class="nohighlight hljs">Makie.LScene with 3 plots:
+ ┣━ Makie.Axis3D{Tuple{Tuple{Tuple{Float64, Float64}, Tuple{Float64, Float64}, Tuple{Float64, Float64}}}}
+ ┣━ Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float64, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float64}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}}
+ ┗━ Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float64, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float64}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}}
+</code></pre><h2 id="Run-the-Example"><a class="docs-heading-anchor" href="#Run-the-Example">Run the Example</a><a id="Run-the-Example-1"></a><a class="docs-heading-anchor-permalink" href="#Run-the-Example" title="Permalink"></a></h2><p>Run a single event and display it</p><pre><code class="language-julia hljs"># ui`/tracking/verbose 1`
+beamOn(app,1)</code></pre><p><img src="../B4a-29.png" alt/></p><p>Run for 100 events</p><pre><code class="language-julia hljs">beamOn(app, 100)</code></pre><pre><code class="nohighlight hljs">===============started event 0
+Total Energy deposited in Absorber: 280.85867381572683
+Total Energy deposited in Gaps: 16.584465451568924
+================event ended 0 
+
+===============started event 1
+Total Energy deposited in Absorber: 242.76179344128323
+Total Energy deposited in Gaps: 9.327315164455255
+================event ended 1 
+
+===============started event 2
+Total Energy deposited in Absorber: 254.23847400342342
+Total Energy deposited in Gaps: 25.319745078679933
+================event ended 2 
+
+===============started event 3
+Total Energy deposited in Absorber: 278.2717566635181
+Total Energy deposited in Gaps: 14.027977009828087
+================event ended 3 
+
+===============started event 4
+Total Energy deposited in Absorber: 267.12287762603034
+Total Energy deposited in Gaps: 14.787427519537403
+================event ended 4 
+
+===============started event 5
+Total Energy deposited in Absorber: 272.4248996137643
+Total Energy deposited in Gaps: 7.505394104510606
+================event ended 5 
+
+===============started event 6
+Total Energy deposited in Absorber: 273.3827902804454
+Total Energy deposited in Gaps: 12.64502766117942
+================event ended 6 
+
+===============started event 7
+Total Energy deposited in Absorber: 261.85330544773285
+Total Energy deposited in Gaps: 13.967913168899731
+================event ended 7 
+
+===============started event 8
+Total Energy deposited in Absorber: 274.118346035798
+Total Energy deposited in Gaps: 18.100736309403228
+================event ended 8 
+
+===============started event 9
+Total Energy deposited in Absorber: 257.95505590757887
+Total Energy deposited in Gaps: 29.249015909101733
+================event ended 9 
+
+===============started event 10
+Total Energy deposited in Absorber: 264.4138058557985
+Total Energy deposited in Gaps: 5.935719839882896
+================event ended 10 
+
+===============started event 11
+Total Energy deposited in Absorber: 272.58536251081443
+Total Energy deposited in Gaps: 17.248210672146957
+================event ended 11 
+
+===============started event 12
+Total Energy deposited in Absorber: 244.59053033408395
+Total Energy deposited in Gaps: 18.257936084254528
+================event ended 12 
+
+===============started event 13
+Total Energy deposited in Absorber: 275.46503003476903
+Total Energy deposited in Gaps: 9.418205590948357
+================event ended 13 
+
+===============started event 14
+Total Energy deposited in Absorber: 278.732826330078
+Total Energy deposited in Gaps: 13.136012073773973
+================event ended 14 
+
+===============started event 15
+Total Energy deposited in Absorber: 189.92897905963818
+Total Energy deposited in Gaps: 14.867248420081099
+================event ended 15 
+
+===============started event 16
+Total Energy deposited in Absorber: 277.30203986032507
+Total Energy deposited in Gaps: 11.073476072485436
+================event ended 16 
+
+===============started event 17
+Total Energy deposited in Absorber: 259.6710572154281
+Total Energy deposited in Gaps: 20.897281204197597
+================event ended 17 
+
+===============started event 18
+Total Energy deposited in Absorber: 288.4616263965163
+Total Energy deposited in Gaps: 7.357243012921692
+================event ended 18 
+
+===============started event 19
+Total Energy deposited in Absorber: 274.60399731873656
+Total Energy deposited in Gaps: 17.476027333124886
+================event ended 19 
+
+===============started event 20
+Total Energy deposited in Absorber: 274.3657260825646
+Total Energy deposited in Gaps: 18.898197293794226
+================event ended 20 
+
+===============started event 21
+Total Energy deposited in Absorber: 263.03236202637936
+Total Energy deposited in Gaps: 8.715837427958057
+================event ended 21 
+
+===============started event 22
+Total Energy deposited in Absorber: 280.4743580278936
+Total Energy deposited in Gaps: 14.571385675041254
+================event ended 22 
+
+===============started event 23
+Total Energy deposited in Absorber: 281.6173263186963
+Total Energy deposited in Gaps: 10.952127942141834
+================event ended 23 
+
+===============started event 24
+Total Energy deposited in Absorber: 266.16316423485705
+Total Energy deposited in Gaps: 19.265130924398257
+================event ended 24 
+
+===============started event 25
+Total Energy deposited in Absorber: 272.4352043123166
+Total Energy deposited in Gaps: 8.164731759972637
+================event ended 25 
+
+===============started event 26
+Total Energy deposited in Absorber: 255.05159063652067
+Total Energy deposited in Gaps: 26.308193385207872
+================event ended 26 
+
+===============started event 27
+Total Energy deposited in Absorber: 286.9394655220068
+Total Energy deposited in Gaps: 7.521477589169692
+================event ended 27 
+
+===============started event 28
+Total Energy deposited in Absorber: 258.7836801172024
+Total Energy deposited in Gaps: 13.357964529857266
+================event ended 28 
+
+===============started event 29
+Total Energy deposited in Absorber: 270.82879238517006
+Total Energy deposited in Gaps: 17.011136463421117
+================event ended 29 
+
+===============started event 30
+Total Energy deposited in Absorber: 272.49826769961646
+Total Energy deposited in Gaps: 14.848520660391838
+================event ended 30 
+
+===============started event 31
+Total Energy deposited in Absorber: 270.0873026826744
+Total Energy deposited in Gaps: 26.784946393359448
+================event ended 31 
+
+===============started event 32
+Total Energy deposited in Absorber: 275.0287714642685
+Total Energy deposited in Gaps: 17.80431094399159
+================event ended 32 
+
+===============started event 33
+Total Energy deposited in Absorber: 273.8812850785406
+Total Energy deposited in Gaps: 20.560421044993557
+================event ended 33 
+
+===============started event 34
+Total Energy deposited in Absorber: 279.1473906707572
+Total Energy deposited in Gaps: 12.362334511200201
+================event ended 34 
+
+===============started event 35
+Total Energy deposited in Absorber: 270.1551179610664
+Total Energy deposited in Gaps: 12.54362784646603
+================event ended 35 
+
+===============started event 36
+Total Energy deposited in Absorber: 278.3728361417891
+Total Energy deposited in Gaps: 15.022881631038894
+================event ended 36 
+
+===============started event 37
+Total Energy deposited in Absorber: 272.0088616079015
+Total Energy deposited in Gaps: 10.053981724868828
+================event ended 37 
+
+===============started event 38
+Total Energy deposited in Absorber: 269.6364151704051
+Total Energy deposited in Gaps: 22.547142291680515
+================event ended 38 
+
+===============started event 39
+Total Energy deposited in Absorber: 272.4760651732132
+Total Energy deposited in Gaps: 13.96476606927636
+================event ended 39 
+
+===============started event 40
+Total Energy deposited in Absorber: 250.19628180177457
+Total Energy deposited in Gaps: 17.652217965862743
+================event ended 40 
+
+===============started event 41
+Total Energy deposited in Absorber: 290.0030402328197
+Total Energy deposited in Gaps: 4.301220537350855
+================event ended 41 
+
+===============started event 42
+Total Energy deposited in Absorber: 263.21917244559194
+Total Energy deposited in Gaps: 22.927560743306316
+================event ended 42 
+
+===============started event 43
+Total Energy deposited in Absorber: 278.71308011770265
+Total Energy deposited in Gaps: 12.15282704129064
+================event ended 43 
+
+===============started event 44
+Total Energy deposited in Absorber: 285.05516999213756
+Total Energy deposited in Gaps: 12.219190565506032
+================event ended 44 
+
+===============started event 45
+Total Energy deposited in Absorber: 285.57970446385315
+Total Energy deposited in Gaps: 6.31821840037542
+================event ended 45 
+
+===============started event 46
+Total Energy deposited in Absorber: 266.02202329612237
+Total Energy deposited in Gaps: 26.877814779522517
+================event ended 46 
+
+===============started event 47
+Total Energy deposited in Absorber: 267.03567214375533
+Total Energy deposited in Gaps: 11.614653864975496
+================event ended 47 
+
+===============started event 48
+Total Energy deposited in Absorber: 288.6174854012096
+Total Energy deposited in Gaps: 6.485371083201693
+================event ended 48 
+
+===============started event 49
+Total Energy deposited in Absorber: 275.78828462866187
+Total Energy deposited in Gaps: 13.98692626827006
+================event ended 49 
+
+===============started event 50
+Total Energy deposited in Absorber: 269.74823796671086
+Total Energy deposited in Gaps: 22.85151856847818
+================event ended 50 
+
+===============started event 51
+Total Energy deposited in Absorber: 282.91150957544903
+Total Energy deposited in Gaps: 13.181209958608761
+================event ended 51 
+
+===============started event 52
+Total Energy deposited in Absorber: 275.31902440671814
+Total Energy deposited in Gaps: 10.56571409229284
+================event ended 52 
+
+===============started event 53
+Total Energy deposited in Absorber: 273.0137133358506
+Total Energy deposited in Gaps: 14.380929595321222
+================event ended 53 
+
+===============started event 54
+Total Energy deposited in Absorber: 279.3091801259736
+Total Energy deposited in Gaps: 16.49736390676062
+================event ended 54 
+
+===============started event 55
+Total Energy deposited in Absorber: 256.4033638157526
+Total Energy deposited in Gaps: 21.967447927862878
+================event ended 55 
+
+===============started event 56
+Total Energy deposited in Absorber: 273.7189807474944
+Total Energy deposited in Gaps: 11.753175429258864
+================event ended 56 
+
+===============started event 57
+Total Energy deposited in Absorber: 277.7233319568075
+Total Energy deposited in Gaps: 18.637103889463262
+================event ended 57 
+
+===============started event 58
+Total Energy deposited in Absorber: 267.20532805208654
+Total Energy deposited in Gaps: 18.326367675658986
+================event ended 58 
+
+===============started event 59
+Total Energy deposited in Absorber: 260.88794652901186
+Total Energy deposited in Gaps: 5.39832417227539
+================event ended 59 
+
+===============started event 60
+Total Energy deposited in Absorber: 279.85737604747686
+Total Energy deposited in Gaps: 8.825967562476103
+================event ended 60 
+
+===============started event 61
+Total Energy deposited in Absorber: 276.88199090126875
+Total Energy deposited in Gaps: 19.552397844578703
+================event ended 61 
+
+===============started event 62
+Total Energy deposited in Absorber: 265.9185382173827
+Total Energy deposited in Gaps: 25.61925428034171
+================event ended 62 
+
+===============started event 63
+Total Energy deposited in Absorber: 243.04930453886863
+Total Energy deposited in Gaps: 23.468898433274575
+================event ended 63 
+
+===============started event 64
+Total Energy deposited in Absorber: 281.0346230246989
+Total Energy deposited in Gaps: 12.873568503302446
+================event ended 64 
+
+===============started event 65
+Total Energy deposited in Absorber: 269.37556320270335
+Total Energy deposited in Gaps: 8.749469157408042
+================event ended 65 
+
+===============started event 66
+Total Energy deposited in Absorber: 291.8608483101704
+Total Energy deposited in Gaps: 6.6778448056327155
+================event ended 66 
+
+===============started event 67
+Total Energy deposited in Absorber: 280.5170040091962
+Total Energy deposited in Gaps: 9.590575127399635
+================event ended 67 
+
+===============started event 68
+Total Energy deposited in Absorber: 248.69542569511103
+Total Energy deposited in Gaps: 6.982693526064289
+================event ended 68 
+
+===============started event 69
+Total Energy deposited in Absorber: 229.94002776988427
+Total Energy deposited in Gaps: 7.586950397031104
+================event ended 69 
+
+===============started event 70
+Total Energy deposited in Absorber: 268.1983023613504
+Total Energy deposited in Gaps: 18.12684828972014
+================event ended 70 
+
+===============started event 71
+Total Energy deposited in Absorber: 275.3847867040773
+Total Energy deposited in Gaps: 15.681750545764189
+================event ended 71 
+
+===============started event 72
+Total Energy deposited in Absorber: 276.7689328942929
+Total Energy deposited in Gaps: 15.958611518446988
+================event ended 72 
+
+===============started event 73
+Total Energy deposited in Absorber: 284.6590748842288
+Total Energy deposited in Gaps: 10.892876358711172
+================event ended 73 
+
+===============started event 74
+Total Energy deposited in Absorber: 280.6840585299591
+Total Energy deposited in Gaps: 6.1907660676169325
+================event ended 74 
+
+===============started event 75
+Total Energy deposited in Absorber: 277.36453679520054
+Total Energy deposited in Gaps: 15.38806721884914
+================event ended 75 
+
+===============started event 76
+Total Energy deposited in Absorber: 261.4306843446974
+Total Energy deposited in Gaps: 22.892277083686288
+================event ended 76 
+
+===============started event 77
+Total Energy deposited in Absorber: 268.7947851775556
+Total Energy deposited in Gaps: 17.686969653290905
+================event ended 77 
+
+===============started event 78
+Total Energy deposited in Absorber: 281.2383118419981
+Total Energy deposited in Gaps: 9.400012631313352
+================event ended 78 
+
+===============started event 79
+Total Energy deposited in Absorber: 257.4744431149124
+Total Energy deposited in Gaps: 17.051537382575685
+================event ended 79 
+
+===============started event 80
+Total Energy deposited in Absorber: 270.9511757506988
+Total Energy deposited in Gaps: 16.52412600851975
+================event ended 80 
+
+===============started event 81
+Total Energy deposited in Absorber: 271.79815378920125
+Total Energy deposited in Gaps: 15.504310626997837
+================event ended 81 
+
+===============started event 82
+Total Energy deposited in Absorber: 269.1093252848238
+Total Energy deposited in Gaps: 9.337290197187142
+================event ended 82 
+
+===============started event 83
+Total Energy deposited in Absorber: 262.21072399540384
+Total Energy deposited in Gaps: 8.69492288308076
+================event ended 83 
+
+===============started event 84
+Total Energy deposited in Absorber: 255.99842556578602
+Total Energy deposited in Gaps: 16.51251243922296
+================event ended 84 
+
+===============started event 85
+Total Energy deposited in Absorber: 272.05855565964424
+Total Energy deposited in Gaps: 16.44361199792996
+================event ended 85 
+
+===============started event 86
+Total Energy deposited in Absorber: 287.7645325326376
+Total Energy deposited in Gaps: 10.086297365946862
+================event ended 86 
+
+===============started event 87
+Total Energy deposited in Absorber: 277.39755512663334
+Total Energy deposited in Gaps: 15.424357923659265
+================event ended 87 
+
+===============started event 88
+Total Energy deposited in Absorber: 273.45700590938446
+Total Energy deposited in Gaps: 16.13728109492167
+================event ended 88 
+
+===============started event 89
+Total Energy deposited in Absorber: 261.78185785165067
+Total Energy deposited in Gaps: 29.954737603295115
+================event ended 89 
+
+===============started event 90
+Total Energy deposited in Absorber: 279.965388237461
+Total Energy deposited in Gaps: 13.11119295491585
+================event ended 90 
+
+===============started event 91
+Total Energy deposited in Absorber: 269.3902577826923
+Total Energy deposited in Gaps: 19.767438296150587
+================event ended 91 
+
+===============started event 92
+Total Energy deposited in Absorber: 276.77464289062533
+Total Energy deposited in Gaps: 14.637768896496704
+================event ended 92 
+
+===============started event 93
+Total Energy deposited in Absorber: 279.7884198746786
+Total Energy deposited in Gaps: 14.333821202101095
+================event ended 93 
+
+===============started event 94
+Total Energy deposited in Absorber: 268.86404875002773
+Total Energy deposited in Gaps: 22.472573367996063
+================event ended 94 
+
+===============started event 95
+Total Energy deposited in Absorber: 275.42419460878364
+Total Energy deposited in Gaps: 7.6946529587199155
+================event ended 95 
+
+===============started event 96
+Total Energy deposited in Absorber: 269.2663462530421
+Total Energy deposited in Gaps: 9.932673372495893
+================event ended 96 
+
+===============started event 97
+Total Energy deposited in Absorber: 278.3115143274127
+Total Energy deposited in Gaps: 15.79280392592828
+================event ended 97 
+
+===============started event 98
+Total Energy deposited in Absorber: 277.3673132408251
+Total Energy deposited in Gaps: 15.729526792532836
+================event ended 98 
+
+===============started event 99
+Total Energy deposited in Absorber: 277.72366296105855
+Total Energy deposited in Gaps: 8.330757362100178
+================event ended 99 
+
+</code></pre><h2 id="Plotting-the-histograms"><a class="docs-heading-anchor" href="#Plotting-the-histograms">Plotting the histograms</a><a id="Plotting-the-histograms-1"></a><a class="docs-heading-anchor-permalink" href="#Plotting-the-histograms" title="Permalink"></a></h2><pre><code class="language-julia hljs">data = getSIMdata(app)
+lay = @layout [°; °; °; °]
+img = Plots.plot(layout=lay, show=true, size=(800,1000))
+
+Plots.plot!(subplot=1, data.fEdepHist_Abs, title=&quot;Total EDep in Absorber&quot;, xlabel=&quot;Edep (MeV)&quot;, label=&quot;Abs Edep&quot;, show=true)
+Plots.plot!(subplot=2, data.fEdepHist_Gap, title=&quot;Total EDep in Gaps&quot;, xlabel=&quot;Edep (MeV)&quot;, label=&quot;Gap_Edep&quot;, show=true)
+
+Plots.plot!(subplot=3, data.fStepLenHist_Abs, title=&quot;Total StepLeng in Absorbers&quot;, xlabel=&quot;Step Length (mm)&quot;, label=&quot;Abs_StepLen&quot;, show=true)
+Plots.plot!(subplot=4, data.fStepLenHist_Gap, title=&quot;Total StepLeng in Gaps&quot;, xlabel=&quot;Step Length (mm)&quot;, label=&quot;Gap_StepLen&quot;, show=true)</code></pre><p><img src="../B4a-33.png" alt/></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../B3a/">« Basic/B3a Example</a><a class="docs-footer-nextpage" href="../GPS/">Extended/GPS Example »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 16 December 2026 07:57">Wednesday 16 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
