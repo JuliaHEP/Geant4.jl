@@ -3,7 +3,10 @@
     eng = G4Random!getTheEngine()
     
     @test eng |> getSeed == 1
-    @test eng |> flat  ≈ 0.4083998396197835
+    # Reset the engine state explicitly: tests run before (e.g. overlap checks in
+    # Geant4 < 11.5) may have consumed random numbers from the global engine.
+    G4Random!setTheSeed(1)
+    @test eng |> flat  ≈ 0.13049039057622183
     
     G4Random!setTheSeed(123)
     @test G4Random!getTheSeed() == 123
