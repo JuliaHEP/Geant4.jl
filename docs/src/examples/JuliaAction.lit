@@ -71,11 +71,15 @@ jlprefix = dirname(Sys.BINDIR);
 # We use the executables `geant4-config` and `julia-config.jl` to get the needed 
 # libraries and compiler/linker flags.
 
+## Drop paths that do not exist on this machine: the `geant4-config` shipped in
+## Geant4_jll 11.5.0 refers to external libraries/includes in the build sysroot.
+existing(x) = !(startswith(x, "/") && !ispath(x)) && !(startswith(x, "-I/") && !ispath(x[3:end]))
 g4libs = read(`$g4prefix/bin/geant4-config --libs`, String) |> split
-filter!(x -> x != "-lG4gdml", g4libs)
+filter!(x -> x != "-lG4gdml" && existing(x), g4libs)
 jllibs = replace(read(`$jlprefix/share/julia/julia-config.jl --ldlibs`, String), "'" => "") |> split  # remove shell quotes
 append!(jllibs, ["-L$jlprefix/lib"])
 cflags = read(`$g4prefix/bin/geant4-config --cflags`, String) |> split
+filter!(existing, cflags)
 append!(cflags, ["-Wno-nullability-completeness", "-Wno-nullability-extension"])
 ldflags = ["-Wl,-rpath,$g4prefix/lib"];
 Sys.KERNEL == :Linux  && append!(ldflags, ["-Wl,--no-as-needed"]);
